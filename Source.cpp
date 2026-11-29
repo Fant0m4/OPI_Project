@@ -29,9 +29,9 @@ int main() {
 
 	invitation(size, timertime); //ну и ещё переменные для выбора
 	labirint.resize(size);
-	for (int i=0;i<size;i++)
+	for (int i = 0;i < size;i++)
 	{
-		labirint[i].resize(size,false);
+		labirint[i].resize(size, false);
 	}
 	//COORD cord2 = { 0, 6 };
 	//SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), cord2);
@@ -42,34 +42,29 @@ int main() {
 
 	auto pred = std::chrono::system_clock::now(); //читаем системное время в момент начала
 	auto time = std::chrono::system_clock::now();
-	
-	int secondscount = 0;
+
+	int secondscount = timertime * 60;
 	timer(secondscount);
 	generation(labirint, 1, 1);
 	print();
 	//std::cout << stena;
-	while(true)
+	while (secondscount>0)
 	{
 
-	if ( secondscount<timertime * 60)//проверка на смысл тиканья
-	{
-		time = std::chrono::system_clock::now(); //каждый вызов сравниваем системное время с начальным(ЦЕЛЫЕ СЕКУНДЫ)
-		if (time != pred && time - pred >= std::chrono::seconds(1)) {
-			pred = time;
-			timer(timertime);
-			secondscount++;
-		}
-		else
-		{		
-			//функция проигрыша
-		}
-	
-		if (_kbhit()) {//Начало функции алины(функция должна содержать этот if)
-			char key = _getch();//в key сохраняется символ
-		}
+		
+			time = std::chrono::system_clock::now(); //каждый вызов сравниваем системное время с предыдущим
+			if (time - pred >= std::chrono::seconds(1)) {
+				pred = time;
+				secondscount--;
+				timer(secondscount);
+			
 
-	Sleep(10);
-	}
+			if (_kbhit()) {//Начало функции алины(функция должна содержать этот if)
+				char key = _getch();//в key сохраняется символ
+			}
+
+			Sleep(10);
+		}
 	}
 	//функция_проигрыша()
 }
