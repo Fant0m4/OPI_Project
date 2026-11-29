@@ -45,7 +45,7 @@ int main() {
 	
 	int secondscount = 0;
 	timer(secondscount);
-	
+	generation(labirint, 1, 1);
 	print();
 	//std::cout << stena;
 	while(true)
