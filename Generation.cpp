@@ -6,12 +6,10 @@
 #include <algorithm>
 #include <Windows.h>
 std::vector<std::pair<int, int>>dir = {{2, 0}, {0, 2}, {-2, 0}, {0, -2}};
-
+std::mt19937 g(std::random_device{}());
 void generation(std::vector<std::vector<bool>>& l, int x, int y)
 {
      l[x][y] = true; // отмечаем, что мы посетили ячейку, каб не было зацикливания программы
-     std::random_device rd; // генератор случайных чисел 
-     std::mt19937 g(rd()); // переменная, в которой находится генератор случацных чисел
 
      std::shuffle(dir.begin(), dir.end(), g); // перемешиваем элементы dir в случайном порядке
      for (auto x1 : dir)
