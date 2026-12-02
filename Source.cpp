@@ -51,7 +51,7 @@ int main() {
 			}
 			if (_kbhit()) {
 				char key = _getch();
-				move1(pos, key);
+				move1(pos, key, labirint);
 				print();
 				Sleep(10);
 		}

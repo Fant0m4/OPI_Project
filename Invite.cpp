@@ -21,7 +21,7 @@ vvod1:
 	switch (klavisha)
 	{
 	case '1': {
-		size = 11;
+		size = 10;
 		std::cout << "Выбран размер:" << size << 'x' << size << '\n' << std::endl;
 		break;
 	}
