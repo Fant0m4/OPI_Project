@@ -5,6 +5,18 @@
 #include "Header.h"
 
 int timer(int& T) {
+	if (T > 30)
+	{
+		std::cout << "\033[0m";
+	}
+	else if (T > 15)
+	{
+		std::cout << "\033[33m";
+	}
+	else
+	{
+		std::cout << "\033[31m";
+	}
 	const COORD cord = { 0, 0 }; //позиция с которой рисуются цифры
 
 	char num0[15] = {

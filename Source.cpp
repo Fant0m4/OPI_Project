@@ -9,6 +9,7 @@
 
 const char stena = '#';
 const char nestena = ' ';
+bool fog = false;
 std::vector<std::vector<bool> > labirint;
 COORD pos = { 1,1 };//переменная хранит позицию игрока(строка, столбец)
 COORD cord_printer = { 0,0 };
@@ -17,17 +18,20 @@ COORD cord_printer = { 0,0 };
 void print();
 void reprint(char key);
 
+
 int main() {
 	Sleep(200);
 	HWND hwnd = GetForegroundWindow();
 	if (hwnd != NULL) {
 		ShowWindow(hwnd, SW_MAXIMIZE);
 	}
+
 	SetConsoleCP(1251);
 	SetConsoleOutputCP(1251);
+	std::cout << "\033[?25l";
 	int size, timertime; //размер поля и время таймера
-
-	invitation(size, timertime); //ну и ещё переменные для выбора
+	
+	invitation(size, timertime,fog); //ну и ещё переменные для выбора
 	labirint.resize(size);
 	for (int i = 0;i < size;i++)
 	{
@@ -69,18 +73,30 @@ void print()
 		{
 			if (i == pos.X && k == pos.Y)
 			{
-			std::cout << "xD";
+				std::cout << "\033[96m" << "xD";
 				continue;
 			}
-			if (labirint[i][k])
+
+			if (abs(i - pos.X) + abs(k - pos.Y) > 4 && fog)
 			{
-				std::cout << nestena << nestena;
+				std::cout << "\033[90m" << '°' << '°';
 			}
 			else
 			{
-				std::cout << stena << stena;
+				if (labirint[i][k])
+				{
+					std::cout << nestena<< nestena;
+
+				}
+				else
+				{
+					std::cout << "\033[0m" << stena << stena;
+				}
+
+
 			}
-		}
-		std::cout << "\n";
+
+
+		}std::cout << "\n";
 	}
 }
