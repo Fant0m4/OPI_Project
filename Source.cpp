@@ -11,11 +11,11 @@ const char stena = '#';
 const char nestena = ' ';
 std::vector<std::vector<bool> > labirint;
 COORD pos = { 1,1 };//переменная хранит позицию игрока(строка, столбец)
+COORD cord_printer = { 0,0 };
 //Это главный файл, в нем будут вызываться все другие модули
 
 void print();
 void reprint(char key);
-
 
 int main() {
 	Sleep(200);
@@ -33,12 +33,6 @@ int main() {
 	{
 		labirint[i].resize(size, false);
 	}
-	//COORD cord2 = { 0, 6 };
-	//SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), cord2);
-	//for (int i = 1; i <= 25; i++) {
-		//std::cout << '#';
-	//}//std::cout << "поле короче" << std::endl;
-	//std::cout << size << " " << timertime << std::endl;
 
 	auto pred = std::chrono::system_clock::now(); //читаем системное время в момент начала
 	auto time = std::chrono::system_clock::now();
@@ -47,23 +41,19 @@ int main() {
 	timer(secondscount);
 	generation(labirint, 1, 1);
 	print();
-	//std::cout << stena;
 	while (secondscount>0)
 	{
-
-		
 			time = std::chrono::system_clock::now(); //каждый вызов сравниваем системное время с предыдущим
 			if (time - pred >= std::chrono::seconds(1)) {
 				pred = time;
 				secondscount--;
 				timer(secondscount);
-			
-
-			if (_kbhit()) {//Начало функции алины(функция должна содержать этот if)
-				char key = _getch();//в key сохраняется символ
 			}
-
-			Sleep(10);
+			if (_kbhit()) {
+				char key = _getch();
+				move1(pos, key);
+				print();
+				Sleep(10);
 		}
 	}
 	//функция_проигрыша()
@@ -71,14 +61,15 @@ int main() {
 
 void print()
 {
-	std::cout << "\n\n\n";
+	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), cord_printer);
+	std::cout << "\n\n\n\n\n\n\n";
 	for (int i = 0;i < labirint.size();i++)
 	{
 		for (int k = 0;k < labirint[0].size();k++)
 		{
 			if (i == pos.X && k == pos.Y)
 			{
-				std::cout << "xD";
+			std::cout << "xD";
 				continue;
 			}
 			if (labirint[i][k])
@@ -89,9 +80,7 @@ void print()
 			{
 				std::cout << stena << stena;
 			}
-
 		}
 		std::cout << "\n";
 	}
-
 }
