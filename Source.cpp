@@ -57,8 +57,9 @@ int main() {
 				char key = _getch();
 				move1(pos, key, labirint);
 				print();
-				Sleep(10);
+				
 		}
+		Sleep(10);
 	}
 	//функция_проигрыша()
 }
