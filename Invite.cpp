@@ -1,4 +1,4 @@
-﻿#include <iostream>
+#include <iostream>
 #include <Windows.h>
 #include <conio.h>
 #include <cstdlib>
@@ -84,6 +84,7 @@ vvod2:
 
 	std::cout << "Туман войны?" << std::endl;
 	std::cout << "\033[90m[Y]Да   [N]Нет\033[0m\n" << std::endl;
+	vvod3:
 	klavisha = tolower(_getch());
 	switch (klavisha)
 	{
@@ -95,10 +96,14 @@ vvod2:
 		fog = false;
 		break;
 	}
+	default: {
+		goto vvod3;
+	}
 	}
 
 	std::cout << "\033[35mНачать игру?\033[0m" << std::endl;
 	std::cout << "\033[90m[Y]Да   [N]Нет\033[0m\n" << std::endl;
+	vvod4:
 	klavisha = tolower(_getch());
 	switch (klavisha)
 	{
@@ -108,6 +113,9 @@ vvod2:
 	case 'n': {
 		goto start;
 		break;
+	}
+	default: {
+		goto vvod4;
 	}
 	}
 
