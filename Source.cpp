@@ -77,7 +77,6 @@ void print()
 				std::cout << "\033[96m" << "xD";
 				continue;
 			}
-
 			if (abs(i - pos.X) + abs(k - pos.Y) > 4 && fog)
 			{
 				std::cout << "\033[90m" << '°' << '°';
@@ -93,11 +92,7 @@ void print()
 				{
 					std::cout << "\033[0m" << stena << stena;
 				}
-
-
 			}
-
-
 		}std::cout << "\n";
 	}
 }

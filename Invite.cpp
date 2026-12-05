@@ -1,4 +1,4 @@
-#include <iostream>
+﻿#include <iostream>
 #include <Windows.h>
 #include <conio.h>
 #include <cstdlib>
@@ -35,7 +35,7 @@ rules:
 
 	std::cout << "\033[90mСТАНДАРТНЫЕ НАСТРОЙКИ\n\033[0m" << std::endl;
 	std::cout << "Выберите размер поля:" << std::endl;
-	std::cout << "\033[32m[1]15x15\033[0m, \033[36m[2]25x25\033[0m, \033[33m[3]35x35\033[0m, \033[31m[4]45x45\033[0m" << std::endl;
+	std::cout << "\033[32m[1]15x15\033[0m, \033[36m[2]25x25\033[0m, \033[33m[3]35x35\033[0m, \033[31m[4]39x39\033[0m" << std::endl;
 vvod1:
 	klavisha = _getch();
 	switch (klavisha)
@@ -56,7 +56,7 @@ vvod1:
 		break;
 	}
 	case '4': {
-		size = 45;
+		size = 39;
 		std::cout << "\033[90mВыбран размер:" << size << 'x' << size << "\n\033[0m" << std::endl;
 		break;
 	}
