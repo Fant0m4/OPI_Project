@@ -7,8 +7,11 @@
 #include "Header.h"
 #include <vector>
 
-const char stena = '#';
+
+const char* stena = "\xE2\x96\x88";
+//const char stena= '#';
 const char nestena = ' ';
+const char* fogg= "\xC2\xB0";
 bool fog = false;
 std::vector<std::vector<bool> > labirint;
 COORD pos = { 1,1 };//переменная хранит позицию игрока(строка, столбец)
@@ -20,7 +23,8 @@ void reprint(char key);
 
 
 int main() {
-	setlocale(LC_ALL, "ru");
+	SetConsoleCP(CP_UTF8);
+	SetConsoleOutputCP(CP_UTF8);
 	Sleep(200);
 	HWND hwnd = GetForegroundWindow();
 	if (hwnd != NULL) {
@@ -42,7 +46,7 @@ int main() {
 
 	int secondscount = timertime * 60;
 	timer(secondscount);
-	generation(labirint, 1, 1);
+	generation(labirint);
 	print();
 	while (secondscount>0)
 	{
@@ -79,18 +83,18 @@ void print()
 			}
 			if (abs(i - pos.X) + abs(k - pos.Y) > 4 && fog)
 			{
-				std::cout << "\033[90m" << '°' << '°';
+				std::cout << "\033[90m" << fogg << fogg;
 			}
 			else
 			{
 				if (labirint[i][k])
 				{
-					std::cout << nestena<< nestena;
+					std::cout << nestena << nestena;
 
 				}
 				else
 				{
-					std::cout << "\033[0m" << stena << stena;
+					std::cout << "\033[90m" << stena << stena;
 				}
 			}
 		}std::cout << "\n";

@@ -3,7 +3,6 @@
 #include <thread>
 #include <chrono>
 #include "Header.h"
-
 int timer(int& T) {
 	if (T > 30)
 	{
