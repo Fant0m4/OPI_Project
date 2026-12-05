@@ -3,7 +3,7 @@
 #include <thread>
 #include <chrono>
 #include "Header.h"
-int timer(int& T) {
+int timer(int& T, int& gold) {
 	if (T > 30)
 	{
 		std::cout << "\033[0m";
@@ -95,6 +95,13 @@ int timer(int& T) {
 		' ', '#', ' ',
 		' ', ' ', ' '
 	};
+	char null[15] = {
+		' ', ' ', ' ',
+		' ', ' ', ' ',
+		' ', ' ', ' ',
+		' ', ' ', ' ',
+		' ', ' ', ' '
+	};
 	char* numbers[10] = { num0,num1,num2,num3,num4,num5,num6,num7,num8,num9 };
 	int minutes = T / 60, seconds = T % 60;
 	int tenMin = minutes / 10, Min = minutes % 10;
@@ -102,14 +109,14 @@ int timer(int& T) {
 
 
 
-	char* NowTime[5];
-	NowTime[2] = divide;
+	char* NowTime[8];
+	NowTime[2] = divide; NowTime[5] = null;
 
-	NowTime[0] = numbers[tenMin]; NowTime[1] = numbers[Min]; NowTime[3] = numbers[tenSec]; NowTime[4] = numbers[Sec];
+	NowTime[0] = numbers[tenMin]; NowTime[1] = numbers[Min]; NowTime[3] = numbers[tenSec]; NowTime[4] = numbers[Sec]; NowTime[6] = numbers[gold / 10]; NowTime[7] = numbers[gold % 10];
 	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), cord);
 
 	for (int j = 0; j < 5; j++) {
-		for (int i = 0; i < 5; i++) {
+		for (int i = 0; i < 8; i++) {
 			for (int k = 0; k < 3; k++) {
 				std::cout << NowTime[i][j * 3 + k]; //<< std::flush;
 			}

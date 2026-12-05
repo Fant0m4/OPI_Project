@@ -4,15 +4,10 @@
 #include <cstdlib>
 #include "Header.h"
 
-/*to do list:
-	1)Выбор модификаторов?
-	2)...
-*/
-
-int invitation(int& size, int& time, bool& fog) {
+int invitation(int& size, int& time, bool& fog, bool& lock) {
 	int klavisha;
 start:
-	std::cout << "\033[95mДобро пожаловать в удивительный консольный лабиринт!\n\033[0m" << std::endl;
+	std::cout << "\033[1;4;95mДобро пожаловать в удивительный консольный лабиринт!\n\033[0m" << std::endl;
 
 	std::cout << "Хотите прочитать правила?" << std::endl;
 	std::cout << "\033[90m[Y]Да   [N]Нет\033[0m\n" << std::endl;
@@ -33,7 +28,7 @@ rules:
 	}
 	}
 
-	std::cout << "\033[90mСТАНДАРТНЫЕ НАСТРОЙКИ\n\033[0m" << std::endl;
+	std::cout << "\033[4;90mСТАНДАРТНЫЕ НАСТРОЙКИ\n\033[0m" << std::endl;
 	std::cout << "Выберите размер поля:" << std::endl;
 	std::cout << "\033[32m[1]15x15\033[0m, \033[36m[2]25x25\033[0m, \033[33m[3]35x35\033[0m, \033[31m[4]39x39\033[0m" << std::endl;
 vvod1:
@@ -96,7 +91,7 @@ vvod2:
 	}
 	}
 
-	std::cout << "\033[90mВЫБОР МОДИФИКАТОРОВ\n\033[0m" << std::endl;
+	std::cout << "\033[4;90mВЫБОР МОДИФИКАТОРОВ\n\033[0m" << std::endl;
 
 	std::cout << "Туман войны?" << std::endl;
 	std::cout << "\033[31m[Y]Да   \033[32m[N]Нет\033[0m" << std::endl;
@@ -116,6 +111,27 @@ vvod3:
 	}
 	default: {
 		goto vvod3;
+	}
+	}
+
+	std::cout << "Запертый выход?" << std::endl;
+	std::cout << "\033[31m[Y]Да   \033[32m[N]Нет\033[0m" << std::endl;
+vvod4:
+	klavisha = tolower(_getch());
+	switch (klavisha)
+	{
+	case 'y': {
+		lock = true;
+		std::cout << "\033[90mВыбран режим запертого выхода\033[0m\n" << std::endl;
+		break;
+	}
+	case 'n': {
+		lock = false;
+		std::cout << "\033[90mВыбран стандартный режим\033[0m\n" << std::endl;
+		break;
+	}
+	default: {
+		goto vvod4;
 	}
 	}
 
