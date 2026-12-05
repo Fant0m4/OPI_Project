@@ -112,7 +112,7 @@ int timer(int& T) {
 	for (int j = 0; j < 5; j++) {
 		for (int i = 0; i < 5; i++) {
 			for (int k = 0; k < 3; k++) {
-				std::cout << NowTime[i][j * 3 + k] << std::flush;
+				std::cout << NowTime[i][j * 3 + k]; //<< std::flush;
 			}
 			std::cout << " ";
 		}

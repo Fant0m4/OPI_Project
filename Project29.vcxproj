@@ -143,6 +143,8 @@
     <ClCompile Include="Invite.cpp" />
     <ClCompile Include="move.cpp" />
     <ClCompile Include="Source.cpp" />
+    <ClCompile Include="pause.cpp" />
+    <ClCompile Include="helper.cpp" />
     <ClCompile Include="Timer.cpp" />
   </ItemGroup>
   <ItemGroup>
