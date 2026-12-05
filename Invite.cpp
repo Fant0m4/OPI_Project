@@ -11,11 +11,29 @@
 
 int invitation(int& size, int& time, bool& fog) {
 	int klavisha;
-
+start:
 	std::cout << "\033[95mДобро пожаловать в удивительный консольный лабиринт!\n\033[0m" << std::endl;
 
+	std::cout << "Хотите прочитать правила?" << std::endl;
+	std::cout << "\033[90m[Y]Да   [N]Нет\033[0m\n" << std::endl;
+rules:
+	klavisha = tolower(_getch());
+	switch (klavisha)
+	{
+	case 'y': {
+		helper();
+		goto start;
+		break;
+	}
+	case 'n': {
+		break;
+	}
+	default: {
+		goto rules;
+	}
+	}
+
 	std::cout << "\033[90mСТАНДАРТНЫЕ НАСТРОЙКИ\n\033[0m" << std::endl;
-start:
 	std::cout << "Выберите размер поля:" << std::endl;
 	std::cout << "\033[32m[1]15x15\033[0m, \033[36m[2]25x25\033[0m, \033[33m[3]35x35\033[0m, \033[31m[4]45x45\033[0m" << std::endl;
 vvod1:
@@ -43,7 +61,6 @@ vvod1:
 		break;
 	}
 	default: {
-		std::cout << "Введён некорректный символ, попробуйте ещё раз" << std::endl;
 		goto vvod1;
 	}
 	}
@@ -75,7 +92,6 @@ vvod2:
 		break;
 	}
 	default: {
-		std::cout << "Введён некорректный символ, попробуйте ещё раз" << std::endl;
 		goto vvod2;
 	}
 	}
@@ -83,22 +99,29 @@ vvod2:
 	std::cout << "\033[90mВЫБОР МОДИФИКАТОРОВ\n\033[0m" << std::endl;
 
 	std::cout << "Туман войны?" << std::endl;
-	std::cout << "\033[90m[Y]Да   [N]Нет\033[0m\n" << std::endl;
+	std::cout << "\033[31m[Y]Да   \033[32m[N]Нет\033[0m" << std::endl;
+vvod3:
 	klavisha = tolower(_getch());
 	switch (klavisha)
 	{
 	case 'y': {
 		fog = true;
+		std::cout << "\033[90mВыбран режим тумана войны\033[0m\n" << std::endl;
 		break;
 	}
 	case 'n': {
 		fog = false;
+		std::cout << "\033[90mВыбран стандартный режим\033[0m\n" << std::endl;
 		break;
+	}
+	default: {
+		goto vvod3;
 	}
 	}
 
 	std::cout << "\033[35mНачать игру?\033[0m" << std::endl;
 	std::cout << "\033[90m[Y]Да   [N]Нет\033[0m\n" << std::endl;
+	strt:
 	klavisha = tolower(_getch());
 	switch (klavisha)
 	{
@@ -106,8 +129,12 @@ vvod2:
 		break;
 	}
 	case 'n': {
+		system("cls");
 		goto start;
 		break;
+	}
+	default: {
+		goto strt;
 	}
 	}
 

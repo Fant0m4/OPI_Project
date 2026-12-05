@@ -20,15 +20,14 @@ void reprint(char key);
 
 
 int main() {
+	setlocale(LC_ALL, "ru");
 	Sleep(200);
 	HWND hwnd = GetForegroundWindow();
 	if (hwnd != NULL) {
 		ShowWindow(hwnd, SW_MAXIMIZE);
 	}
 
-	SetConsoleCP(1251);
-	SetConsoleOutputCP(1251);
-	std::cout << "\033[?25l";
+	std::cout << "\033[?25l"; std::cout << "\033[?1049h\033[?25l";
 	int size, timertime; //размер поля и время таймера
 	
 	invitation(size, timertime,fog); //ну и ещё переменные для выбора
@@ -55,6 +54,7 @@ int main() {
 			}
 			if (_kbhit()) {
 				char key = _getch();
+				if (key == ' ') { pause(); }
 				move1(pos, key, labirint);
 				print();
 				
