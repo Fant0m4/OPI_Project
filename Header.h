@@ -6,3 +6,5 @@ void generation(std::vector<std::vector<bool>>& l);
 void move1(COORD& pos, char& hod, std::vector<std::vector<bool>>& lab);
 int pause();
 int helper();
+void loseScreen();
+void winScreen();

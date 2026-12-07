@@ -7,7 +7,6 @@
 #include "Header.h"
 #include <vector>
 
-
 const char* stena = "\xE2\x96\x88";
 const char nestena = ' ';
 const char* fogg= "\xC2\xB0";
@@ -17,7 +16,6 @@ COORD pos = { 1,1 };//переменная хранит позицию игро�
 COORD cord_printer = { 0,7 }; COORD headpos = { 0,5 };
 
 void print();
-//void reprint(char key);
 
 int main() {
 	SetConsoleCP(CP_UTF8);
@@ -32,6 +30,8 @@ int main() {
 	int size, timertime, gold = 5; //размер поля, время таймера, количество собранных монет
 	
 	invitation(size, timertime, fog, lock); //ну и ещё переменные для выбора
+	COORD win = { size - 2, size - 1 };
+
 	labirint.resize(size);
 	for (int i = 0;i < size;i++)
 	{
@@ -42,7 +42,7 @@ int main() {
 	auto time = std::chrono::system_clock::now();
 	
 	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), headpos);
-	std::cout << "       \033[90mTimer             Money\033[0m" << std::flush;
+	std::cout << "       \033[90mTimer             Coins\033[0m" << std::flush;
 
 	int secondscount = timertime * 60;
 	timer(secondscount, gold);
@@ -50,6 +50,11 @@ int main() {
 	print();
 	while (secondscount>0)
 	{
+			if (pos.X == win.X && pos.Y == win.Y) {
+				winScreen();
+				return 0;
+			}
+
 			time = std::chrono::system_clock::now(); //каждый вызов сравниваем системное время с предыдущим
 			if (time - pred >= std::chrono::seconds(1)) {
 				pred = time;
@@ -65,7 +70,7 @@ int main() {
 		}
 		Sleep(10);
 	}
-	//функция_проигрыша()
+	loseScreen();
 }
 
 void print()
