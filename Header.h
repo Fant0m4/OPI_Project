@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 int timer(int& c, int& g);
-int invitation(int& size, int& time, bool& fog, bool& lock);
+int invitation(int& sizeY, int& sizeX, int& time, bool& fog, bool& lock);
 void generation(std::vector<std::vector<bool>>& l);
 void move1(COORD& pos, char& hod, std::vector<std::vector<bool>>& lab);
 int pause();
