@@ -4,7 +4,7 @@
 #include <cstdlib>
 #include "Header.h"
 
-int invitation(int& size, int& time, bool& fog, bool& lock) {
+int invitation(int& sizeY, int& sizeX, int& time, bool& fog, bool& lock) {
 	int klavisha;
 start:
 	std::cout << "\033[1;4;95mДобро пожаловать в удивительный консольный лабиринт!\n\033[0m" << std::endl;
@@ -30,29 +30,29 @@ rules:
 
 	std::cout << "\033[4;90mСТАНДАРТНЫЕ НАСТРОЙКИ\n\033[0m" << std::endl;
 	std::cout << "Выберите размер поля:" << std::endl;
-	std::cout << "\033[32m[1]15x15\033[0m, \033[36m[2]25x25\033[0m, \033[33m[3]35x35\033[0m, \033[31m[4]39x39\033[0m" << std::endl;
+	std::cout << "\033[32m[1]10x40\033[0m, \033[36m[2]20x80\033[0m, \033[33m[3]30x120\033[0m, \033[31m[4]39x156\033[0m" << std::endl;
 vvod1:
 	klavisha = _getch();
 	switch (klavisha)
 	{
 	case '1': {
-		size = 15;
-		std::cout << "\033[90mВыбран размер:" << size << 'x' << size << "\n\033[0m" << std::endl;
+		sizeY = 10; sizeX = 40;
+		std::cout << "\033[90mВыбран размер:" << sizeY << 'x' << sizeX << "\n\033[0m" << std::endl;
 		break;
 	}
 	case '2': {
-		size = 25;
-		std::cout << "\033[90mВыбран размер:" << size << 'x' << size << "\n\033[0m" << std::endl;
+		sizeY = 20; sizeX = 80;
+		std::cout << "\033[90mВыбран размер:" << sizeY << 'x' << sizeX << "\n\033[0m" << std::endl;
 		break;
 	}
 	case '3': {
-		size = 35;
-		std::cout << "\033[90mВыбран размер:" << size << 'x' << size << "\n\033[0m" << std::endl;
+		sizeY = 30; sizeX = 120;
+		std::cout << "\033[90mВыбран размер:" << sizeY << 'x' << sizeX << "\n\033[0m" << std::endl;
 		break;
 	}
 	case '4': {
-		size = 39;
-		std::cout << "\033[90mВыбран размер:" << size << 'x' << size << "\n\033[0m" << std::endl;
+		sizeY = 39; sizeX = 156;
+		std::cout << "\033[90mВыбран размер:" << sizeY << 'x' << sizeX << "\n\033[0m" << std::endl;
 		break;
 	}
 	default: {

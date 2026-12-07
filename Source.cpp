@@ -27,12 +27,12 @@ int main() {
 	}
 
 	std::cout << "\033[?25l"; std::cout << "\033[?1049h\033[?25l";
-	int size, timertime, gold = 5; //размер поля, время таймера, количество собранных монет
+	int sizeX, sizeY, timertime, gold = 5; //размер поля, время таймера, количество собранных монет
 	
-	invitation(size, timertime, fog, lock); //ну и ещё переменные для выбора
-	COORD win = { size - 2, size - 1 };
+	invitation(sizeY, sizeX, timertime, fog, lock); //ну и ещё переменные для выбора
+	COORD win = { sizeX - 2, sizeY - 1 };
 
-	labirint.resize(size);
+	labirint.resize(size);//...........................................................................................................
 	for (int i = 0;i < size;i++)
 	{
 		labirint[i].resize(size, false);
