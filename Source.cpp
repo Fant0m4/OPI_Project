@@ -12,11 +12,13 @@ const char nestena = ' ';
 const char* fogg= "\xC2\xB0";
 bool fog = false, lock = false;//ткман и ключ
 std::vector<std::vector<bool> > labirint;
+int sizeX, sizeY;
 COORD pos = { 1,1 };//переменная хранит позицию игрока(столбец, строка)
+COORD poss = { 1,2 };
 COORD cord_printer = { 0,7 }; COORD headpos = { 0,5 };
 
 void print();
-
+void reprintt();
 int main() {
 	SetConsoleCP(CP_UTF8);
 	SetConsoleOutputCP(CP_UTF8);
@@ -27,15 +29,15 @@ int main() {
 	}
 
 	std::cout << "\033[?25l"; std::cout << "\033[?1049h\033[?25l";
-	int sizeX, sizeY, timertime, gold = 5; //размер поля, время таймера, количество собранных монет
+	int timertime, gold = 5; //размер поля, время таймера, количество собранных монет
 	
-	invitation(sizeY, sizeX, timertime, fog, lock); //ну и ещё переменные для выбора
+	invitation(sizeX, sizeY, timertime, fog, lock); //ну и ещё переменные для выбора
 	COORD win = { sizeX - 2, sizeY - 1 };
 
-	labirint.resize(size);//...........................................................................................................
-	for (int i = 0;i < size;i++)
+	labirint.resize(sizeX);
+	for (int i = 0;i < sizeX;i++)
 	{
-		labirint[i].resize(size, false);
+		labirint[i].resize(sizeY, false);
 	}
 
 	auto pred = std::chrono::system_clock::now(); //читаем системное время в момент начала
@@ -65,7 +67,7 @@ int main() {
 				char key = _getch();
 				if (key == ' ') { pause(); }
 				move1(pos, key, labirint);
-				print();
+				reprintt();
 				
 		}
 		Sleep(10);
@@ -73,9 +75,73 @@ int main() {
 	loseScreen();
 }
 
+void reprintt()
+{
+	short x = pos.Y, y = pos.X;
+
+	int left = min(x, 5);
+	int right = min(sizeY - 1 - x, 5);
+	int up = min(y, 5);
+	int down = min(sizeX - 1 - y, 5);
+
+	int ulx = x - left;
+	int uly = y - up;
+
+	
+	
+	for (int i = 0; i <= up + down; i++)
+	{
+		int Y = uly + i; 
+
+		
+		COORD Pos1 = { (ulx * 2), (Y +7) };
+		SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), Pos1);
+
+		for (int k = 0; k <= left + right; k++)
+		{
+			int X = ulx + k; 
+
+			if (Y == y && X == x)
+			{
+				std::cout << "\033[96m" << "xD";
+				
+				continue;
+			}
+
+			
+			if (abs(X - x) + abs(Y -y) > 4 && fog)
+			{
+				std::cout << "\033[90m" << fogg << fogg;
+			}
+			else
+			{
+				
+				if (labirint[Y][X])
+				{
+			
+					
+					std::cout << "\033[0m" << nestena << nestena;
+				}
+				else
+				
+				
+				{
+
+					std::cout << "\033[90m" << stena << stena;
+			
+				}
+			}
+		}
+	}
+
+}
 void print()
 {
+	
+	
+	
 	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), cord_printer);
+
 	for (int i = 0;i < labirint.size();i++)
 	{
 		for (int k = 0;k < labirint[0].size();k++)
