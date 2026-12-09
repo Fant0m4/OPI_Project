@@ -13,10 +13,11 @@ const char* fogg= "\xC2\xB0";
 bool fog = false, lock = false;			//туман и ключ
 std::vector<std::vector<bool> > labirint;
 int sizeX, sizeY;						//размер лабиринта
-COORD pos = { 1,1 }, poss = { 1,2 }, cord_printer = { 0,7 }, headpos = { 0,5 };
+COORD pos = { 1,1 }, poss = { 1,2 }, cord_printer = { 0,7 }, headpos = { 0,5 }, klutch;
 
 void print();
 void reprintt();
+
 int main() {
 	//system("mode con cols=200 lines=100");
 	SetConsoleCP(CP_UTF8);
@@ -48,6 +49,7 @@ int main() {
 	int secondscount = timertime * 60;
 	timer(secondscount, gold);
 	generation(labirint);
+	keyplayf(sizeX, sizeY, klutch);
 	print();
 	while (secondscount>0)
 	{
@@ -99,14 +101,13 @@ void reprintt()
 		for (int k = 0; k <= left + right; k++)
 		{
 			int X = ulx + k; 
-
+			
 			if (Y == y && X == x)
 			{
 				std::cout << "\033[96m" << "xD";
 				
 				continue;
 			}
-
 			
 			if (abs(X - x) + abs(Y -y) > 4 && fog)
 			{
@@ -129,6 +130,13 @@ void reprintt()
 					std::cout << "\033[90m" << stena << stena;
 			
 				}
+			}
+			
+			if (klutch.Y == X && klutch.X == Y)
+			{
+				std::cout << "\033[96m" << "%-";
+
+				continue;
 			}
 		}
 	}
@@ -165,6 +173,13 @@ void print()
 				{
 					std::cout << "\033[90m" << stena << stena;
 				}
+			}
+			//////////////
+			if (klutch.Y == k && klutch.X == i)
+			{
+				std::cout << "\033[96m" << "%-";
+
+				continue;
 			}
 		}std::cout << "\n";
 	}
