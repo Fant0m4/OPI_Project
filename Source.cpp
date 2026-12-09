@@ -10,16 +10,15 @@
 const char* stena = "\xE2\x96\x88";
 const char nestena = ' ';
 const char* fogg= "\xC2\xB0";
-bool fog = false, lock = false;//ткман и ключ
+bool fog = false, lock = false;			//туман и ключ
 std::vector<std::vector<bool> > labirint;
-int sizeX, sizeY;
-COORD pos = { 1,1 };//переменная хранит позицию игрока(столбец, строка)
-COORD poss = { 1,2 };
-COORD cord_printer = { 0,7 }; COORD headpos = { 0,5 };
+int sizeX, sizeY;						//размер лабиринта
+COORD pos = { 1,1 }, poss = { 1,2 }, cord_printer = { 0,7 }, headpos = { 0,5 };
 
 void print();
 void reprintt();
 int main() {
+	//system("mode con cols=200 lines=100");
 	SetConsoleCP(CP_UTF8);
 	SetConsoleOutputCP(CP_UTF8);
 	Sleep(200);
@@ -29,10 +28,10 @@ int main() {
 	}
 
 	std::cout << "\033[?25l"; std::cout << "\033[?1049h\033[?25l";
-	int timertime, gold = 5; //размер поля, время таймера, количество собранных монет
+	int timertime, gold = 5; //время таймера, количество собранных монет
 	
 	invitation(sizeX, sizeY, timertime, fog, lock); //ну и ещё переменные для выбора
-	COORD win = { sizeX - 2, sizeY - 1 };
+	COORD win = { sizeX - 1, sizeY };//координата выигрышной клетки
 
 	labirint.resize(sizeX);
 	for (int i = 0;i < sizeX;i++)
