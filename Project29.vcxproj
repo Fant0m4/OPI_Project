@@ -147,6 +147,7 @@
     <ClCompile Include="Source.cpp" />
     <ClCompile Include="pause.cpp" />
     <ClCompile Include="helper.cpp" />
+    <ClCompile Include="Keyplayf.cpp" />
     <ClCompile Include="WinLose.cpp" />
     <ClCompile Include="Timer.cpp" />
   </ItemGroup>
