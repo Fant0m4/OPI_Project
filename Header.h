@@ -1,5 +1,7 @@
 #pragma once
 #include <vector>
+#include <Windows.h>
+
 int timer(int& c, int& g);
 int invitation(int& sizeY, int& sizeX, int& time, bool& fog, bool& lock);
 void generation(std::vector<std::vector<bool>>& l);
