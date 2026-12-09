@@ -30,7 +30,7 @@ rules:
 
 	std::cout << "\033[4;90mСТАНДАРТНЫЕ НАСТРОЙКИ\n\033[0m" << std::endl;
 	std::cout << "Выберите размер поля:" << std::endl;
-	std::cout << "\033[32m[1]20x20\033[0m, \033[36m[2]35x50\033[0m, \033[33m[3]35x80\033[0m, \033[31m[4]39x100\033[0m" << std::endl;
+	std::cout << "\033[32m[1]20x20\033[0m, \033[36m[2]30x50\033[0m, \033[33m[3]36x80\033[0m, \033[31m[4]40x100\033[0m" << std::endl;
 vvod1:
 	klavisha = _getch();
 	switch (klavisha)
@@ -41,17 +41,17 @@ vvod1:
 		break;
 	}
 	case '2': {
-		sizeY = 35; sizeX = 50;
+		sizeY = 30; sizeX = 50;
 		std::cout << "\033[90mВыбран размер:" << sizeY << 'x' << sizeX << "\n\033[0m" << std::endl;
 		break;
 	}
 	case '3': {
-		sizeY = 35; sizeX = 80;
+		sizeY = 36; sizeX = 80;
 		std::cout << "\033[90mВыбран размер:" << sizeY << 'x' << sizeX << "\n\033[0m" << std::endl;
 		break;
 	}
 	case '4': {
-		sizeY = 39; sizeX = 100;
+		sizeY = 40; sizeX = 100;
 		std::cout << "\033[90mВыбран размер:" << sizeY << 'x' << sizeX << "\n\033[0m" << std::endl;
 		break;
 	}
